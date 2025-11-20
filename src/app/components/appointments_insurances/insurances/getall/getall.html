@@ -1,0 +1,85 @@
+<div class="card p-8">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestión de Seguros</h2>
+    <p-button
+      label="Nuevo Seguro"
+      icon="pi pi-plus"
+      [routerLink]="['/insurances/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="insurances"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5,10,25,50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Compañía</th>
+        <th>Póliza</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Vehículo</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-ins>
+      <tr>
+        <td>{{ ins.id }}</td>
+        <td>{{ ins.company_name }}</td>
+        <td>{{ ins.policy_number }}</td>
+        <td>{{ ins.start_date }}</td>
+        <td>{{ ins.end_date }}</td>
+        <td>{{ ins.vehicle?.plate }}</td>
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <!-- Editar -->
+            <p-button
+              icon="pi pi-pencil"
+              (onClick)="editInsurance(ins)"
+              styleClass="p-button-rounded p-button-text p-button-info"
+              pTooltip="Editar"
+            ></p-button>
+
+            <!-- Eliminar -->
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(ins)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No se encontraron seguros</span>
+            <p-button
+              label="Crear Primer Seguro"
+              icon="pi pi-plus"
+              [routerLink]="['/insurances/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

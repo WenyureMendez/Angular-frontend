@@ -1,0 +1,81 @@
+<div class="card p-8">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestión de Facturas</h2>
+    <p-button
+      label="Nueva Factura"
+      icon="pi pi-plus"
+      [routerLink]="['/invoices/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="invoices"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width': '50rem'}"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Total</th>
+        <th>Orden de Trabajo</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-invoice>
+      <tr>
+        <td>{{ invoice.id }}</td>
+        <td>{{ invoice.date }}</td>
+        <td>{{ invoice.total | currency:'COP' }}</td>
+        <td>{{ invoice.workorder }}</td>
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/invoices/edit', invoice.id]"
+              styleClass="p-button-rounded p-button-text p-button-warning"
+              pTooltip="Editar"
+              tooltipPosition="top"
+            ></p-button>
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(invoice)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar"
+              tooltipPosition="top"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No se encontraron facturas</span>
+            <p-button
+              label="Crear Primera Factura"
+              icon="pi pi-plus"
+              [routerLink]="['/invoices/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

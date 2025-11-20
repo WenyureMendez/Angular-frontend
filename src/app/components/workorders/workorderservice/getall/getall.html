@@ -1,0 +1,103 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="card p-8">
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Servicios de Órdenes de Trabajo</h2>
+
+    <p-button
+      label="Agregar Servicio"
+      icon="pi pi-plus"
+      [routerLink]="['/workorderservices/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="workorderServices"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5,10,25,50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width':'70rem'}"
+  >
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Orden</th>
+        <th>Servicio</th>
+        <th>Precio</th>
+        <th>Mecánico</th>
+        <th>Vehículo</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-ws>
+      <tr>
+        <td>{{ ws.id }}</td>
+        <td>#{{ ws.workorder?.id }}</td>
+        <td>{{ ws.service?.name }}</td>
+        <td>${{ ws.service?.price | number:'1.0-0' }}</td>
+
+        <td>
+          {{ ws.workorder?.mechanic?.first_name }}
+          {{ ws.workorder?.mechanic?.last_name }}
+        </td>
+
+        <td>
+          {{ ws.workorder?.vehicle?.brand }} -
+          {{ ws.workorder?.vehicle?.plate }}
+        </td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+
+            <!-- BOTÓN EDITAR (CORREGIDO) -->
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/workorderservices/edit', ws.id]"
+              styleClass="p-button-rounded p-button-warning p-button-text"
+              pTooltip="Editar"
+            ></p-button>
+
+            <!-- BOTÓN ELIMINAR -->
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(ws)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar"
+            ></p-button>
+
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No hay servicios registrados</span>
+
+            <p-button
+              label="Agregar Servicio"
+              icon="pi pi-plus"
+              [routerLink]="['/workorderservices/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>

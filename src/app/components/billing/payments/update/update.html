@@ -1,0 +1,75 @@
+<div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Registrar Pago
+  </h2>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="submitForm()">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Factura -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Factura *</label>
+
+        <select class="w-full border rounded-lg p-2" formControlName="invoices">
+          <option [ngValue]="null">Seleccione una factura</option>
+          <option *ngFor="let inv of invoices" [ngValue]="inv.id">
+            Factura #{{ inv.id }} — {{ inv.date }} — Total: ${{ inv.total }}
+          </option>
+        </select>
+
+        <small class="text-red-500" 
+               *ngIf="paymentForm.get('invoices')?.touched && paymentForm.get('invoices')?.invalid">
+          Debe seleccionar una factura
+        </small>
+      </div>
+
+      <!-- Monto -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Monto *</label>
+        <input pInputText type="number" class="w-full" formControlName="amount" />
+        <small class="text-red-500" 
+               *ngIf="paymentForm.get('amount')?.touched && paymentForm.get('amount')?.invalid">
+          El monto es obligatorio
+        </small>
+      </div>
+
+      <!-- Fecha de Pago -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha de Pago *</label>
+        <input type="date" class="w-full border rounded-lg p-2" formControlName="payment_date" />
+        <small class="text-red-500" 
+               *ngIf="paymentForm.get('payment_date')?.touched && paymentForm.get('payment_date')?.invalid">
+          La fecha del pago es obligatoria
+        </small>
+      </div>
+
+      <!-- Método de Pago -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Método de Pago *</label>
+
+        <select class="w-full border rounded-lg p-2" formControlName="method">
+          <option *ngFor="let m of paymentMethods" [value]="m.value">
+            {{ m.label }}
+          </option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button 
+        pButton 
+        type="submit"
+        label="Registrar"
+        icon="pi pi-save"
+        class="p-button-success px-5 py-2"
+      ></button>
+    </div>
+
+  </form>
+</div>
+
+<p-toast></p-toast>

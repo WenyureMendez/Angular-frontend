@@ -1,0 +1,72 @@
+<div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Editar Cita
+  </h2>
+
+  <form [formGroup]="appointmentForm" (ngSubmit)="submitForm()">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Fecha -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha *</label>
+        <input type="date" class="w-full border rounded-lg p-2"
+               formControlName="appointment_date" />
+      </div>
+
+      <!-- Razón -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Razón *</label>
+        <input pInputText class="w-full" formControlName="reason" />
+      </div>
+
+      <!-- Cliente -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Cliente *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="customer">
+          <option [ngValue]="null">Seleccione cliente</option>
+          <option *ngFor="let c of customers" [ngValue]="c.id">
+            {{ c.first_name }} {{ c.last_name }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Vehículo -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Vehículo *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="vehicle">
+          <option [ngValue]="null">Seleccione vehículo</option>
+          <option *ngFor="let v of vehicles" [ngValue]="v.id">
+            {{ v.brand }} - {{ v.model }} - {{ v.plate }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Mecánico -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Mecánico *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="mechanic">
+          <option [ngValue]="null">Seleccione mecánico</option>
+          <option *ngFor="let m of mechanics" [ngValue]="m.id">
+            {{ m.first_name }} {{ m.last_name }} - {{ m.specialty }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button 
+        pButton 
+        type="submit"
+        label="Actualizar"
+        icon="pi pi-save"
+        class="p-button-success px-5 py-2"
+      ></button>
+    </div>
+
+  </form>
+</div>
+
+<p-toast></p-toast>

@@ -1,0 +1,65 @@
+<div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Editar Vehículo
+  </h2>
+
+  <form [formGroup]="vehicleForm" (ngSubmit)="submitForm()">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Marca -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Marca *</label>
+        <input pInputText class="w-full" formControlName="brand" />
+        <small class="text-red-500" *ngIf="vehicleForm.get('brand')?.touched && vehicleForm.get('brand')?.invalid">
+          La marca es obligatoria
+        </small>
+      </div>
+
+      <!-- Modelo -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Modelo *</label>
+        <input pInputText class="w-full" formControlName="model" />
+        <small class="text-red-500" *ngIf="vehicleForm.get('model')?.touched && vehicleForm.get('model')?.invalid">
+          El modelo es obligatorio
+        </small>
+      </div>
+
+      <!-- Placa -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Placa *</label>
+        <input pInputText class="w-full" formControlName="plate" />
+        <small class="text-red-500" *ngIf="vehicleForm.get('plate')?.touched && vehicleForm.get('plate')?.invalid">
+          La placa es obligatoria
+        </small>
+      </div>
+
+      <!-- Estado -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Estado *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="status">
+          <option value="AVAILABLE">Disponible</option>
+          <option value="IN_REPAIR">En reparación</option>
+          <option value="INACTIVE">Inactivo</option>
+        </select>
+      </div>
+
+      <!-- Cliente -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Cliente *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="customer">
+          <option *ngFor="let c of customers" [value]="c.id">
+            {{ c.first_name }} {{ c.last_name }} ({{ c.email }})
+          </option>
+        </select>
+        <small class="text-red-500" *ngIf="vehicleForm.get('customer')?.touched && vehicleForm.get('customer')?.invalid">
+          Debe seleccionar un cliente
+        </small>
+      </div>
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button pButton type="submit" label="Actualizar" icon="pi pi-save" class="p-button-success px-5 py-2"></button>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>

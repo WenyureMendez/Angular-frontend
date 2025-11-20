@@ -1,0 +1,93 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="card p-8">
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Repuestos de Órdenes de Trabajo</h2>
+    <p-button
+      label="Agregar Repuesto"
+      icon="pi pi-plus"
+      [routerLink]="['/workorderspareparts/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="workorderSpareparts"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5,10,25,50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width':'50rem'}"
+  >
+
+    <!-- ENCABEZADO -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Orden</th>
+        <th>Repuesto</th>
+        <th>Cantidad</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <!-- CUERPO -->
+    <ng-template pTemplate="body" let-ws>
+      <tr>
+        <td>{{ ws.id }}</td>
+        <td>#{{ getWorkorderId(ws) }}</td>
+        <td>{{ ws.sparepart?.name }}</td>
+        <td>{{ ws.quantity }}</td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+
+            <!-- BOTÓN EDITAR -->
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/workorderspareparts/edit', ws.id]"
+              styleClass="p-button-rounded p-button-warning p-button-text"
+              pTooltip="Editar"
+            ></p-button>
+
+            <!-- BOTÓN ELIMINAR -->
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(ws)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar"
+            ></p-button>
+
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- MENSAJE SI NO HAY DATOS -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No hay repuestos registrados</span>
+
+            <p-button
+              label="Agregar Repuesto"
+              icon="pi pi-plus"
+              [routerLink]="['/workorderspareparts/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>

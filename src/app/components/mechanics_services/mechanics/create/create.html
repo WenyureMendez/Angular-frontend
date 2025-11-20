@@ -1,0 +1,65 @@
+<div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Registrar Mecánico
+  </h2>
+
+  <form [formGroup]="mechanicForm" (ngSubmit)="submitForm()">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Nombre -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Nombre *</label>
+        <input pInputText class="w-full" formControlName="first_name" />
+        <small class="text-red-500" *ngIf="mechanicForm.get('first_name')?.touched && mechanicForm.get('first_name')?.invalid">
+          El nombre es obligatorio
+        </small>
+      </div>
+
+      <!-- Apellido -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Apellido *</label>
+        <input pInputText class="w-full" formControlName="last_name" />
+        <small class="text-red-500" *ngIf="mechanicForm.get('last_name')?.touched && mechanicForm.get('last_name')?.invalid">
+          El apellido es obligatorio
+        </small>
+      </div>
+
+      <!-- Especialidad -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Especialidad *</label>
+        <input pInputText class="w-full" formControlName="specialty" />
+        <small class="text-red-500" *ngIf="mechanicForm.get('specialty')?.touched && mechanicForm.get('specialty')?.invalid">
+          La especialidad es obligatoria
+        </small>
+      </div>
+
+      <!-- Estado -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Estado *</label>
+        <select 
+          class="w-full border rounded-lg p-2"
+          formControlName="status">
+          <option value="ACTIVE">Activo</option>
+          <option value="INACTIVE">Inactivo</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button 
+        pButton 
+        type="submit"
+        label="Guardar"
+        icon="pi pi-save"
+        class="p-button-success px-5 py-2"
+      ></button>
+    </div>
+
+  </form>
+</div>
+
+<p-toast></p-toast>
+

@@ -1,0 +1,94 @@
+<div class="max-w-4xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Actualizar Orden de Trabajo
+  </h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center text-blue-600 font-semibold mb-4">
+    Cargando información...
+  </div>
+
+  <!-- Form -->
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="update()">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Vehículo -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Vehículo *</label>
+        <select formControlName="vehicle" class="p-2 border rounded">
+          <option [ngValue]="null">Seleccione un vehículo</option>
+          <option *ngFor="let v of vehicles" [ngValue]="v.id">
+            {{ v.plate }}
+          </option>
+        </select>
+        <small class="text-red-500" *ngIf="form.get('vehicle')?.touched && form.get('vehicle')?.invalid">
+          Seleccione un vehículo
+        </small>
+      </div>
+
+      <!-- Mecánico -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Mecánico *</label>
+        <select formControlName="mechanic" class="p-2 border rounded">
+          <option [ngValue]="null">Seleccione un mecánico</option>
+          <option *ngFor="let m of mechanics" [ngValue]="m.id">
+            {{ m.first_name }} {{ m.last_name }}
+          </option>
+        </select>
+
+        <small class="text-red-500" *ngIf="form.get('mechanic')?.touched && form.get('mechanic')?.invalid">
+          Seleccione un mecánico
+        </small>
+      </div>
+
+      <!-- Fecha Inicio -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha Inicio *</label>
+        <input type="date" class="p-2 border rounded" formControlName="start_date" />
+      </div>
+
+      <!-- Fecha Fin -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha Fin *</label>
+        <input type="date" class="p-2 border rounded" formControlName="end_date" />
+      </div>
+
+      <!-- Estado -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Estado *</label>
+        <select formControlName="status" class="p-2 border rounded">
+          <option value="ACTIVE">Activa</option>
+          <option value="INACTIVE">Inactiva</option>
+          <option value="FINISHED">Finalizada</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end mt-8 gap-3">
+
+      <a 
+        routerLink="/workorders" 
+        class="px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 text-black font-medium"
+      >
+        Cancelar
+      </a>
+
+      <button 
+        pButton 
+        type="submit"
+        label="Actualizar"
+        icon="pi pi-save"
+        class="p-button-primary px-5 py-2"
+        [disabled]="form.invalid"
+      ></button>
+
+    </div>
+
+  </form>
+
+</div>
+
+<p-toast></p-toast>

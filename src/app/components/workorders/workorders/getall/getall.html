@@ -1,0 +1,96 @@
+<div class="card p-4">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestión de Órdenes de Trabajo</h2>
+    <p-button
+      label="Nueva Orden"
+      icon="pi pi-plus"
+      [routerLink]="['/workorders/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="workorders"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} órdenes"
+    styleClass="p-datatable-striped"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Fecha Inicio</th>
+        <th>Fecha Fin</th>
+        <th>Estado</th>
+        <th>Vehículo</th>
+        <th>Mecánico</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-workorder>
+      <tr>
+        <td>{{ workorder.id }}</td>
+        <td>{{ workorder.start_date }}</td>
+        <td>{{ workorder.end_date }}</td>
+
+        <!-- Estado traducido -->
+        <td>
+          <span
+            [ngClass]="{
+              'text-green-600 font-bold': workorder.status === 'ACTIVE',
+              'text-orange-500 font-semibold': workorder.status === 'INACTIVE',
+              'text-blue-700 font-bold': workorder.status === 'FINISHED'
+            }"
+          >
+            {{ translateStatus(workorder.status) }}
+          </span>
+        </td>
+
+        <td>{{ workorder.vehicle?.plate }}</td>
+        <td>{{ workorder.mechanic?.first_name }} {{ workorder.mechanic?.last_name }}</td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/workorders/edit', workorder.id]"
+              styleClass="p-button-rounded p-button-warning p-button-text"
+              pTooltip="Editar"
+            ></p-button>
+
+            <p-button
+              icon="pi pi-eye"
+              [routerLink]="['/workorders/details', workorder.id]"
+              styleClass="p-button-rounded p-button-info p-button-text"
+              pTooltip="Detalles"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No se encontraron órdenes de trabajo</span>
+
+            <p-button
+              label="Crear Primera Orden"
+              icon="pi pi-plus"
+              [routerLink]="['/workorders/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-toast></p-toast>

@@ -1,0 +1,116 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="card p-8">
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestión de Vehículos</h2>
+
+    <p-button
+      label="Nuevo Vehículo"
+      icon="pi pi-plus"
+      [routerLink]="['/vehicles/new']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="vehiculos"
+    [loading]="cargando"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [rowsPerPageOptions]="[5,10,25,50]"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{'min-width':'65rem'}"
+  >
+
+    <!-- ENCABEZADO -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th pSortableColumn="brand">
+          Marca <p-sortIcon field="brand"></p-sortIcon>
+        </th>
+        <th pSortableColumn="model">
+          Modelo <p-sortIcon field="model"></p-sortIcon>
+        </th>
+        <th pSortableColumn="plate">
+          Placa <p-sortIcon field="plate"></p-sortIcon>
+        </th>
+        <th>Estado</th>
+        <th>Cliente</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <!-- CUERPO -->
+    <ng-template pTemplate="body" let-v>
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.brand }}</td>
+        <td>{{ v.model }}</td>
+        <td>{{ v.plate }}</td>
+
+        <td>
+          <span
+            class="px-3 py-1 rounded-lg text-white text-sm"
+            [ngClass]="{
+              'bg-red-500': v.status === 'IN_REPAIR',
+              'bg-green-500': v.status === 'REPAIRED'
+            }"
+          >
+            {{ v.status === 'IN_REPAIR' ? 'En reparación' : 'Reparado' }}
+          </span>
+        </td>
+
+        <td>
+          {{ v.customer?.first_name }} {{ v.customer?.last_name }}
+        </td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/vehicles/edit', v.id]"
+              styleClass="p-button-rounded p-button-text p-button-warning"
+              pTooltip="Editar vehículo"
+            ></p-button>
+
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmarEliminacion(v)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar vehículo"
+            ></p-button>
+
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- MENSAJE SI NO HAY DATOS -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No hay vehículos registrados</span>
+
+            <p-button
+              label="Registrar Vehículo"
+              icon="pi pi-plus"
+              [routerLink]="['/vehicles/new']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>

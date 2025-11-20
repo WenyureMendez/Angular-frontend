@@ -1,0 +1,85 @@
+<div class="max-w-3xl mx-auto mt-10 p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+
+  <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">
+    Crear Orden de Trabajo
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Fecha Inicio -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha Inicio *</label>
+        <input type="date" class="w-full border rounded-lg p-2" formControlName="start_date" />
+        <small class="text-red-500" *ngIf="form.get('start_date')?.touched && form.get('start_date')?.invalid">
+          La fecha de inicio es obligatoria
+        </small>
+      </div>
+
+      <!-- Fecha Fin -->
+      <div class="flex flex-col">
+        <label class="font-semibold mb-1">Fecha Fin *</label>
+        <input type="date" class="w-full border rounded-lg p-2" formControlName="end_date" />
+        <small class="text-red-500" *ngIf="form.get('end_date')?.touched && form.get('end_date')?.invalid">
+          La fecha de fin es obligatoria
+        </small>
+      </div>
+
+      <!-- Estado -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Estado *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="status">
+          <option value="ACTIVE">Activa</option>
+          <option value="INACTIVE">Inactiva</option>
+          <option value="FINISHED">Finalizada</option>
+        </select>
+        <small class="text-red-500" *ngIf="form.get('status')?.touched && form.get('status')?.invalid">
+          El estado es obligatorio
+        </small>
+      </div>
+
+      <!-- Vehículo -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Vehículo *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="vehicle_id">
+          <option [ngValue]="''">Seleccione un vehículo</option>
+          <option *ngFor="let v of vehicles" [ngValue]="v.id">
+            {{ v.plate }} - {{ v.brand }} {{ v.model }}
+          </option>
+        </select>
+        <small class="text-red-500" *ngIf="form.get('vehicle_id')?.touched && form.get('vehicle_id')?.invalid">
+          Debe seleccionar un vehículo
+        </small>
+      </div>
+
+      <!-- Mecánico -->
+      <div class="flex flex-col md:col-span-2">
+        <label class="font-semibold mb-1">Mecánico *</label>
+        <select class="w-full border rounded-lg p-2" formControlName="mechanic_id">
+          <option [ngValue]="''">Seleccione un mecánico</option>
+          <option *ngFor="let m of mechanics" [ngValue]="m.id">
+            {{ m.first_name }} {{ m.last_name }}
+          </option>
+        </select>
+        <small class="text-red-500" *ngIf="form.get('mechanic_id')?.touched && form.get('mechanic_id')?.invalid">
+          Debe seleccionar un mecánico
+        </small>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end mt-8">
+      <button
+        pButton
+        type="submit"
+        label="Crear Orden"
+        icon="pi pi-save"
+        class="p-button-success px-5 py-2"
+      ></button>
+    </div>
+
+  </form>
+</div>
+
+<p-toast></p-toast>
